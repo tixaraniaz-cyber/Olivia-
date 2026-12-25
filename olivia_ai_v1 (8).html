@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1426">
+<title>OLIVIA AI — Personal Assistant</title>
+<style>
+:root{--bg:#08111f;--panel:#101e33;--panel2:#172944;--line:#263c5d;--text:#edf5ff;--muted:#a9bdd7;--blue:#51b9ff;--cyan:#64e2e0;--green:#6ee7a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#15345a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:2;background:#08111feF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:1px;font-size:20px}.brand span{color:var(--blue)}.status{font-size:11px;color:var(--green);border:1px solid #28694f;padding:5px 9px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:18px 14px 40px}.hero{padding:20px 4px 12px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(25px,6vw,38px);margin:8px 0}.hero p{color:var(--muted);margin:0;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.tile,.panel{background:linear-gradient(145deg,var(--panel),#0e1a2c);border:1px solid var(--line);border-radius:16px;padding:15px}.tile{cursor:pointer;text-align:left;color:var(--text);min-height:100px}.tile:active,button:active{transform:scale(.98)}.tile .ico{font-size:23px}.tile b{display:block;margin-top:8px}.tile small{color:var(--muted)}
+.panel{margin:14px 0}.panel h2{font-size:17px;margin:0 0 12px}.chatlog{height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 0}.bubble{max-width:90%;padding:10px 12px;border-radius:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--panel2);align-self:flex-start}.user{background:#12466b;align-self:flex-end}.muted{color:var(--muted);font-size:12px}
+.inputrow{display:flex;gap:8px;margin-top:10px}.inputrow input,.field{min-width:0;flex:1;background:#091525;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}.btn{border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(100deg,#167cc2,#2456a8);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#203653;border:1px solid var(--line)}.btn.mic{background:#126b72}
+textarea.field{width:100%;min-height:130px;resize:vertical}.taskrow{display:flex;gap:8px}.tasks{padding:0;list-style:none}.tasks li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.tasks li span{flex:1;overflow-wrap:anywhere}.tasks li.done span{text-decoration:line-through;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101d;border:1px solid var(--line);padding:12px;border-radius:10px;max-height:300px;overflow:auto;color:#cde7ff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}.note{background:#332a14;border:1px solid #66501d;color:#ffe6a6;padding:12px;border-radius:12px;font-size:13px;line-height:1.55}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">OLIVIA <span>AI</span></div><div class="status">● PERSONAL ASSISTANT</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h1>হ্যালো! আমি OLIVIA AI</h1><p>কথা বলো অথবা লিখে নির্দেশ দাও। আমি তোমার পড়াশোনা, পরিকল্পনা, ওয়েবসাইটের খসড়া ও দৈনন্দিন কাজ সাজাতে সাহায্য করব।</p></section>
+<div class="grid">
+<button class="tile" onclick="quick('আমার আজকের পড়াশোনা ও কাজের পরিকল্পনা তৈরি করো')"><div class="ico">📅</div><b>Daily Manager</b><small>আজকের পরিকল্পনা</small></button>
+<button class="tile" onclick="quick('একটি professional gaming website-এর পরিকল্পনা ও starter code দাও')"><div class="ico">🌐</div><b>Website Builder</b><small>ওয়েবসাইটের খসড়া</small></button>
+<button class="tile" onclick="quick('একটি সহজ browser game-এর আইডিয়া ও code structure দাও')"><div class="ico">🎮</div><b>Game Assistant</b><small>গেমের পরিকল্পনা</small></button>
+<button class="tile" onclick="quick('আমাকে HTML, CSS ও JavaScript শেখাও')"><div class="ico">💻</div><b>Coding Tutor</b><small>কোড শেখা</small></button>
+<button class="tile" onclick="quick('আমার জন্য একটি পড়াশোনার রুটিন তৈরি করো')"><div class="ico">📚</div><b>Study Assistant</b><small>পড়াশোনার সহায়তা</small></button>
+<button class="tile" onclick="quick('আমার project-এর জন্য একটি checklist তৈরি করো')"><div class="ico">🧠</div><b>Project Planner</b><small>কাজের ধাপ</small></button>
+</div>
+<section class="panel">
+<h2>💬 কথা বলো OLIVIA AI-এর সঙ্গে</h2>
+<div id="chatlog" class="chatlog"><div class="bubble bot">আমি OLIVIA AI-এর প্রাথমিক সংস্করণ। কোনো প্রশ্ন লিখে পাঠাও। মনে রেখো, এখনো অনলাইন AI Brain যুক্ত হয়নি—আমি প্রাথমিক কমান্ড ও পরিকল্পনায় সাহায্য করতে পারি।</div></div>
+<div class="inputrow"><input id="prompt" placeholder="এখানে নির্দেশ লিখো..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Send</button><button class="btn mic" onclick="listen()" title="Voice input">🎙️</button></div>
+<div class="muted" id="voiceStatus">Voice input ব্রাউজার সমর্থন করলে কাজ করবে।</div>
+</section>
+<section class="panel">
+<h2>📝 আমার কাজের তালিকা</h2>
+<div class="taskrow"><input id="taskInput" class="field" placeholder="নতুন কাজ লিখো"><button class="btn" onclick="addTask()">Add</button></div>
+<ul id="tasks" class="tasks"></ul>
+</section>
+<section class="panel">
+<h2>🧩 Website Starter Generator</h2>
+<p class="muted">ওয়েবসাইটের নাম লিখে একটি সাধারণ HTML starter page তৈরি করো।</p>
+<div class="inputrow"><input id="siteName" placeholder="যেমন: My Gaming Zone"><button class="btn" onclick="makeSite()">Generate</button></div>
+<pre id="codeOutput">তোমার generated HTML এখানে দেখা যাবে।</pre>
+<button class="btn secondary" onclick="copyCode()">Copy HTML</button>
+</section>
+<div class="note"><b>নিরাপত্তা ও সীমাবদ্ধতা:</b> এই ফাইলটি একাই ইন্টারনেটের AI মডেল নয়। আসল AI chat, live web search, email পাঠানো বা ফোনের সব কাজের জন্য নিরাপদ backend/API ও আলাদা অনুমতি দরকার। Password বা API key এই পেজে লিখবে না।</div>
+<footer>OLIVIA AI V1.0 • Mobile-first starter app</footer>
+</main>
+<script>
+const log=document.getElementById('chatlog');
+function bubble(text,who='bot'){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function quick(t){document.getElementById('prompt').value=t;send()}
+function localReply(t){
+ let s=t.toLowerCase();
+ if(s.includes('হ্যালো')||s.includes('hello')||s.includes('hi'))return 'হ্যালো! আমি OLIVIA AI। আজ কী তৈরি বা পরিকল্পনা করতে চাও?';
+ if(s.includes('ওয়েবসাইট')||s.includes('website'))return 'ওয়েবসাইট তৈরির ধাপ: ১) উদ্দেশ্য ঠিক করো ২) পেজের তালিকা বানাও ৩) HTML দিয়ে কাঠামো ৪) CSS দিয়ে ডিজাইন ৫) JavaScript দিয়ে ইন্টারঅ্যাকশন ৬) পরীক্ষা করে নিরাপদে publish। Website Starter Generator ব্যবহার করে প্রাথমিক HTML বানাতে পারো।';
+ if(s.includes('পড়াশোনা')||s.includes('রুটিন')||s.includes('পরিকল্পনা'))return 'আজকের সহজ পরিকল্পনা: ১) সবচেয়ে জরুরি কাজটি বেছে নাও ২) ২৫ মিনিট মনোযোগ দিয়ে কাজ করো ৩) ৫ মিনিট বিরতি নাও ৪) কাজ শেষে তালিকায় সম্পন্ন চিহ্ন দাও। তোমার বিষয় ও সময় অনুযায়ী তালিকা বদলাতে পারো।';
+ if(s.includes('গেম')||s.includes('game'))return 'গেম বানাতে প্রথমে ছোট ধারণা বেছে নাও—যেমন quiz, memory match বা simple platform game। তারপর HTML, CSS ও JavaScript দিয়ে একটি playable prototype তৈরি করো।';
+ if(s.includes('html')||s.includes('কোড')||s.includes('coding'))return 'HTML পেজের কাঠামো তৈরি করে, CSS ডিজাইন করে, আর JavaScript পেজে কাজ করায়। Website Starter Generator থেকে একটি starter file তৈরি করতে পারো।';
+ return 'তোমার নির্দেশ পেয়েছি। এই offline starter সংস্করণে সীমিত built-in সাহায্য আছে; আসল AI উত্তর পেতে পরবর্তী ধাপে একটি AI API-সহ নিরাপদ backend যুক্ত করতে হবে।';
+}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';speechSynthesis.speak(u)}}
+function send(){let el=document.getElementById('prompt'),t=el.value.trim();if(!t)return;bubble(t,'user');el.value='';let r=localReply(t);setTimeout(()=>{bubble(r);},250)}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceStatus').textContent='এই browser-এ voice recognition সমর্থিত নয়। Chrome-এর updated version ও microphone permission চেষ্টা করো।';return}let r=new SR();r.lang='bn-BD';r.onstart=()=>document.getElementById('voiceStatus').textContent='শুনছি…';r.onresult=e=>{document.getElementById('prompt').value=e.results[0][0].transcript;send()};r.onerror=()=>document.getElementById('voiceStatus').textContent='Voice input কাজ করেনি। Microphone permission পরীক্ষা করো।';r.onend=()=>document.getElementById('voiceStatus').textContent='';r.start()}
+let tasks=JSON.parse(localStorage.getItem('oliviaTasks')||'[]');
+function renderTasks(){let ul=document.getElementById('tasks');ul.innerHTML='';tasks.forEach((t,i)=>{let li=document.createElement('li');if(t.done)li.className='done';let c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;saveTasks()};let sp=document.createElement('span');sp.textContent=t.text;let b=document.createElement('button');b.className='btn secondary';b.textContent='×';b.onclick=()=>{tasks.splice(i,1);saveTasks()};li.append(c,sp,b);ul.append(li)})}
+function saveTasks(){localStorage.setItem('oliviaTasks',JSON.stringify(tasks));renderTasks()}
+function addTask(){let e=document.getElementById('taskInput'),v=e.value.trim();if(!v)return;tasks.push({text:v,done:false});e.value='';saveTasks()}
+renderTasks();
+function makeSite(){let n=document.getElementById('siteName').value.trim()||'My Website';let safe=n.replace(/[<>&"]/g,'');let code='<!doctype html>\\n<html lang="en">\\n<head>\\n<meta charset="utf-8">\\n<meta name="viewport" content="width=device-width, initial-scale=1">\\n<title>'+safe+'</title>\\n<style>body{font-family:Arial,sans-serif;margin:0;background:#101b2d;color:white;text-align:center;padding:60px 20px}main{max-width:700px;margin:auto}a,button{background:#168bd0;color:white;padding:12px 18px;border-radius:9px;text-decoration:none;border:0}</style>\\n</head>\\n<body><main><h1>'+safe+'</h1><p>Welcome to my website.</p><a href="#about">Explore</a><section id="about"><h2>About</h2><p>Write your content here.</p></section></main></body>\\n</html>';document.getElementById('codeOutput').textContent=code}
+function copyCode(){let t=document.getElementById('codeOutput').textContent;navigator.clipboard?.writeText(t).then(()=>alert('HTML copied')).catch(()=>alert('Copy is unavailable in this browser.'))}
+</script>
+</body></html>
